@@ -1,4 +1,22 @@
+# Python
 __pycache__/
+*.pyc
 .venv/
+.pytest_cache/
+*.egg-info/
+
+# Entorno y secretos
 .env
+
+# Frontend
 node_modules/
+dist/
+
+# Base de datos local de tests (si usas SQLite)
+*.db
+
+# Sistema y editores
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
