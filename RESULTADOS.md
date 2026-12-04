@@ -125,5 +125,25 @@ calcula sus superficies sobre la proyección UTM.
 
 ## 4. Finca dudosa
 
-[Completar cuando esté programado: decisión, motivos (sin CRS + el límite se cruza consigo mismo en 578150 4456150)
-y por qué no se repara automáticamente.]
+**Decisión: no se acepta** (`"aceptada": false`, `"superficie_ha": null`).
+
+**Motivos** (se comprueban los dos por separado, para informar de todos los problemas y no solo del primero):
+1. **No indica sistema de coordenadas.** Los números parecen metros UTM del huso 30, pero podrían estar en ED50
+   (`EPSG:23030`) o en ETRS89 (`EPSG:25830`). Entre una opción y otra la finca se desplaza ~235 m y se cruzaría con
+   parcelas distintas. Suponer uno sería inventarse el dato, así que se rechaza.
+2. **El límite se cruza consigo mismo** en el punto (578150, 4456150). El orden de los vértices dibuja una "pajarita"
+   (dos triángulos unidos por un vértice) en lugar de un polígono.
+
+**Por qué no se repara automáticamente:** cualquier reparación cambia la superficie sin avisar. Con esta geometría:
+- calculada sin validar, la superficie sale **0 m²** (los dos triángulos tienen sentidos de giro opuestos y se anulan);
+- "reparada" como dos triángulos, saldría **4,5 ha**;
+- y si el propietario quería un cuadrado de 300 × 300 m y solo se equivocó en el orden, serían **9 ha**.
+
+No hay forma de saber cuál era la intención, así que se devuelve un mensaje que explica el problema y dónde está,
+para que el propietario corrija los datos.
+
+**Mensaje devuelto:**
+> No se ha indicado el sistema de coordenadas de la finca. El límite de la finca no es válido: el límite se cruza
+> consigo mismo (cerca del punto 578150 4456150). Revisa el orden de los vértices.
+
+Tests automáticos: `test_crs_nulo` (en `test_crs.py`) y `test_finca_que_se_cruza` (en `test_geometria.py`).

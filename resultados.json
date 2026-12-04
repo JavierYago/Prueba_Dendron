@@ -95,5 +95,10 @@
       "superficie_calculada_m2": 1944105.31,
       "superficie_catastro_m2": 1944084.0
     }
+  },
+  "finca_dudosa": {
+    "aceptada": false,
+    "superficie_ha": null,
+    "motivo": "No se ha indicado el sistema de coordenadas de la finca. El límite de la finca no es válido: el límite se cruza consigo mismo (cerca del punto 578150 4456150). Revisa el orden de los vértices."
   }
 }

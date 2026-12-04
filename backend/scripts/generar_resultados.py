@@ -62,6 +62,26 @@ def pregunta_3():
 
     return otras
 
+def pregunta_4():
+    motivos = []
+
+    try:
+        crs = validar_crs(DUDOSA_CRS)
+    except EntradaInvalida as e:
+        motivos.append(str(e))
+
+    try:
+        finca = cargar_wkt(DUDOSA_WKT)
+        validar_geometria(finca)
+    except EntradaInvalida as e:
+        motivos.append(str(e))
+
+    if motivos:
+        return {"aceptada": False, "superficie_ha": None, "motivo": " ".join(motivos)}
+
+    finca_4258 = transformar_crs(finca, crs, "EPSG:4258")
+    return {"aceptada": True, "superficie_ha": round(superficie_m2(finca_4258) / 10000, 4), "motivo": None}
+
 if __name__ == "__main__":
     superficie_ha, parcelas = pregunta_1_y_2()
 
@@ -69,6 +89,7 @@ if __name__ == "__main__":
         "superficie_ha": round(superficie_ha, 4),
         "parcelas": parcelas,
         "otras_parcelas": pregunta_3(),
+        "finca_dudosa": pregunta_4(),
     }
 
     with open(SALIDA, "w", encoding="utf-8") as f:
