@@ -1,9 +1,12 @@
 from pyproj import CRS, Transformer
 from pyproj.exceptions import CRSError
+import pyproj
 import shapely
 import math
 from geo.errores import EntradaInvalida
+from pathlib import Path
 
+pyproj.datadir.append_data_dir(str(Path(__file__).parent / "proj_data"))
 
 def validar_crs(texto):
     if texto is None or not texto.strip():

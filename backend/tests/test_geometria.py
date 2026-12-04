@@ -36,4 +36,4 @@ def test_poligono_vacio():
 def test_superficie_pinarejos():
     finca_ed50 = cargar_wkt(PINAREJOS)
     finca_4258 = transformar_crs(finca_ed50, "EPSG:23030", "EPSG:4258")
-    assert superficie_m2(finca_4258) == pytest.approx(135999.51, abs=1)
+    assert superficie_m2(finca_4258) == pytest.approx(136000.60, abs=1)
