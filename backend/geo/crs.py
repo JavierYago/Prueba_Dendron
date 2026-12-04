@@ -1,11 +1,8 @@
 from pyproj import CRS, Transformer
 from pyproj.exceptions import CRSError
-from shapely.ops import transform
+import shapely
 import math
-
-
-class EntradaInvalida(ValueError):
-    """Datos de entrada no válidos; el mensaje se puede mostrar al usuario."""
+from geo.errores import EntradaInvalida
 
 
 def validar_crs(texto):
@@ -23,7 +20,7 @@ def validar_crs(texto):
 
 def transformar_crs(geom, crs_origen, crs_destino):
     transformer = Transformer.from_crs(crs_origen, crs_destino, always_xy=True)
-    return transform(transformer.transform, geom)
+    return shapely.transform(geom, transformer.transform, interleaved=False)
 
 
 def huso_utm(geom):
