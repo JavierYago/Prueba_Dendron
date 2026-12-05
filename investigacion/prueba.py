@@ -1,4 +1,3 @@
-
 import shapely.wkt
 from pyproj import Transformer
 from shapely.ops import transform
@@ -6,22 +5,24 @@ from shapely.geometry import Polygon
 import xml.etree.ElementTree as ET
 
 NS = {
-    "cp":  "http://inspire.ec.europa.eu/schemas/cp/4.0",
+    "cp": "http://inspire.ec.europa.eu/schemas/cp/4.0",
     "gml": "http://www.opengis.net/gml/3.2",
 }
 
 WKT = "POLYGON ((577778.48 4455865.50, 578228.48 4455865.50, 578228.48 4456065.50, 578008.48 4456065.50, 578008.48 4456265.50, 577778.48 4456265.50, 577778.48 4455865.50))"
 
+
 def cargar_wkt(wkt_finca):
 
     return shapely.wkt.loads(wkt_finca)
+
 
 def transformar(wkt_finca, crs_origen, crs_destino):
     transformer = Transformer.from_crs(crs_origen, crs_destino, always_xy=True)
     return transform(transformer.transform, wkt_finca)
 
 
-#Main
+# Main
 if __name__ == "__main__":
     finca_ed50 = cargar_wkt(WKT)
     finca_4258 = transformar(finca_ed50, "EPSG:23030", "EPSG:4258")
@@ -58,7 +59,6 @@ if __name__ == "__main__":
         suma_ha += ha_dentro
 
         print(refcat, round(ha_dentro, 4), round(pct_finca, 2), round(pct_parcela, 2))
-
 
     print("Suma de porcentajes de la finca:", round(suma_pct, 2))
     print("Raíz del XML:", raiz.tag)
