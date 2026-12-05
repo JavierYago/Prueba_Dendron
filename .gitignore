@@ -23,3 +23,6 @@ Thumbs.db
 
 # Ruff
 .ruff_cache/
+
+# Archivos de test
+test_fincas.db
