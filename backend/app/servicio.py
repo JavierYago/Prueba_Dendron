@@ -61,15 +61,15 @@ def obtener_finca(id: int) -> FincaOut | None:
         return a_salida(fila) if fila else None
 
 def a_salida(fila: FincaDB) -> FincaOut:
+    parcelas = [ParcelaOut(**p) for p in fila.capa_parcelas]
+    capa = CapaOut(estado=fila.capa_estado, motivo=fila.capa_motivo, parcelas=parcelas)
     return FincaOut(
         id=fila.id,
         nombre=fila.nombre,
         crs=fila.crs,
         superficie_ha=fila.superficie_ha,
         geometria=fila.geometria,
-        capa=CapaOut(
-            estado=fila.capa_estado,
-            motivo=fila.capa_motivo,
-            parcelas=[ParcelaOut(**p) for p in fila.capa_parcelas],
-        ),
+        capa= capa,
+        parcelas=parcelas,
+        capas=[capa]
     )

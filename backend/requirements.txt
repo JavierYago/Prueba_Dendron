@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+shapely
+pyproj
+httpx
+pytest
+respx

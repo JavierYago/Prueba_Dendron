@@ -36,6 +36,8 @@ def test_crea_finca_con_capa_ok():
     assert cuerpo["capa"]["estado"] == "ok"
     assert len(cuerpo["capa"]["parcelas"]) == 14
     assert cuerpo["superficie_ha"] == pytest.approx(13.6, abs=0.001)
+    assert cuerpo["capas"][0]["capa"] == "catastro"
+    assert len(cuerpo["parcelas"]) == 14
 
 
 def test_sin_crs_devuelve_422_con_texto():

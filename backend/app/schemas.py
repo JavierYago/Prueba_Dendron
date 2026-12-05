@@ -14,6 +14,7 @@ class ParcelaOut(BaseModel):
     geometria: dict
 
 class CapaOut(BaseModel):
+    capa: str = "catastro"
     estado: Literal["ok", "vacio", "fallida"]
     motivo: str | None = None
     parcelas: list[ParcelaOut] = []
@@ -25,6 +26,8 @@ class FincaOut(BaseModel):
     superficie_ha: float
     geometria: dict
     capa: CapaOut
+    parcelas: list[ParcelaOut] = []
+    capas: list[CapaOut] = []
 
 class FincaResumen(BaseModel):
     id: int
